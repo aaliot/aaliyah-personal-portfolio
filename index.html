@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaliyah Raheem Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- LANDING OVERLAY -->
+  <div id="landing" class="landing-page" role="dialog" aria-modal="true" aria-label="Intro">
+    <div class="crt-mask"></div>
+    <div class="landing-card">
+      <div class="landing-header">
+        <div class="pixel-avatar"></div>
+        <div class="landing-title">PORTFOLIO.EXE</div>
+      </div>
+      <div class="landing-body">
+        <div class="pixel-avatar large" style="margin:0 auto 10px;"></div>
+        <h1>Aaliyah</h1>
+        <h2>Software Engineer & Cloud Security Engineer <span class="pixel-heart"></span></h2>
+        <p style="font-size:var(--tiny-font); color:#444; margin:10px 0 14px;">Retro Windows 95 vibes with a pixel twist. Drag, resize, explore.</p>
+        <p style="font-size:var(--tiny-font); color:#444; margin:10px 0 14px;">Welcome to my retro digital portfolio! <span class="pixel-heart"></span></p>
+        <button class="press-start" onclick="enterPortfolio()">Press Start</button>
+        <div class="landing-footer">or press Enter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP -->
+  <div class="desktop" id="desktop" aria-hidden="true">
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" onclick="openWindow('about')">
+        <div class="icon about"></div>
+        <span class="icon-label">About.exe</span>
+      </div>
+      <div class="desktop-icon" onclick="openWindow('projects')">
+        <div class="icon projects"></div>
+        <span class="icon-label">Projects</span>
+      </div>
+      <div class="desktop-icon" onclick="openWindow('skills')">
+        <div class="icon skills"></div>
+        <span class="icon-label">Skills.dll</span>
+      </div>
+      <div class="desktop-icon" onclick="openWindow('contact')">
+        <div class="icon contact"></div>
+        <span class="icon-label">Contact</span>
+      </div>
+    </div>
+
+    <!-- Hero Window -->
+    <div class="window hero-window" id="hero" role="dialog" aria-label="Welcome Window">
+      <div class="window-header" data-window="hero">
+        <span class="window-title">Welcome! - Portfolio v1.0</span>
+        <div class="window-controls">
+          <div class="window-control" title="Minimize" data-minimize>_</div>
+          <div class="window-control" title="Maximize" data-maximize>□</div>
+          <div class="window-control" title="Close" data-close>×</div>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="hero-content">
+          <div class="pixel-avatar" style="margin:0 auto 14px;"></div>
+          <h1>Aaliyah Raheem</h1>
+          <h2>Software Engineer <span class="pixel-heart"></span></h2>
+          <p style="font-size:var(--tiny-font); margin: 12px 0; color:#444;">
+            Welcome to my retro digital portfolio!<br />Building cool stuff with code since 2020
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="GitHub">
+              <div class="social-icon"></div>
+              <span class="social-label">GitHub</span>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <div class="social-icon" style="background:var(--rose);"></div>
+              <span class="social-label">LinkedIn</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <div class="social-icon" style="background:var(--lav);"></div>
+              <span class="social-label">Twitter</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Window -->
+    <div class="window about-window" id="about" role="dialog" aria-label="About">
+      <div class="window-header" data-window="about">
+        <span class="window-title">About.exe - Personal Info</span>
+        <div class="window-controls">
+          <div class="window-control" data-minimize>_</div>
+          <div class="window-control" data-maximize>□</div>
+          <div class="window-control" data-close>×</div>
+        </div>
+      </div>
+      <div class="window-content">
+        <p style="margin-bottom:10px;">Hi! I'm a passionate software engineer specializing in cloud infrastructure, DevOps automation, and cybersecurity.</p>
+        <p style="margin-bottom:10px;">I love turning complex problems into elegant solutions and building systems that scale beautifully.</p>
+        <p style="margin-bottom:14px;">When I'm not coding, you can find me exploring new tech, contributing to open source, or playing retro video games! <span class="pixel-heart"></span></p>
+        <a href="#" class="button">Download Resume</a>
+      </div>
+    </div>
+
+    <!-- Projects Window -->
+    <div class="window projects-window" id="projects" role="dialog" aria-label="Projects">
+      <div class="window-header" data-window="projects">
+        <span class="window-title">Projects - My Work</span>
+        <div class="window-controls">
+          <div class="window-control" data-minimize>_</div>
+          <div class="window-control" data-maximize>□</div>
+          <div class="window-control" data-close>×</div>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="project-grid">
+          <div class="project-card" tabindex="0">
+            <div class="project-title">Cloud Infrastructure</div>
+            <div class="project-tech">AWS • Terraform • Docker</div>
+            <div class="project-desc">Scalable cloud architecture with automated deployment pipelines</div>
+          </div>
+          <div class="project-card" tabindex="0">
+            <div class="project-title">Security Dashboard</div>
+            <div class="project-tech">React • Node.js • MongoDB</div>
+            <div class="project-desc">Real-time security monitoring and threat detection system</div>
+          </div>
+          <div class="project-card" tabindex="0">
+            <div class="project-title">DevOps Pipeline</div>
+            <div class="project-tech">Jenkins • Kubernetes • Python</div>
+            <div class="project-desc">CI/CD automation with zero-downtime deployments</div>
+          </div>
+          <div class="project-card" tabindex="0">
+            <div class="project-title">Web Application</div>
+            <div class="project-tech">Vue.js • Spring Boot • PostgreSQL</div>
+            <div class="project-desc">Full-stack application with modern architecture</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Window -->
+    <div class="window skills-window" id="skills" role="dialog" aria-label="Skills">
+      <div class="window-header" data-window="skills">
+        <span class="window-title">Skills.dll - Technical Abilities</span>
+        <div class="window-controls">
+          <div class="window-control" data-minimize>_</div>
+          <div class="window-control" data-maximize>□</div>
+          <div class="window-control" data-close>×</div>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-name">JavaScript</div>
+            <div class="skill-level"><div class="skill-progress" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Python</div>
+            <div class="skill-level"><div class="skill-progress" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">AWS/Cloud</div>
+            <div class="skill-level"><div class="skill-progress" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Docker</div>
+            <div class="skill-level"><div class="skill-progress" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Security</div>
+            <div class="skill-level"><div class="skill-progress" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">DevOps</div>
+            <div class="skill-level"><div class="skill-progress" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Window -->
+    <div class="window contact-window" id="contact" role="dialog" aria-label="Contact">
+      <div class="window-header" data-window="contact">
+        <span class="window-title">Contact - Get In Touch</span>
+        <div class="window-controls">
+          <div class="window-control" data-minimize>_</div>
+          <div class="window-control" data-maximize>□</div>
+          <div class="window-control" data-close>×</div>
+        </div>
+      </div>
+      <div class="window-content">
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Form submission coming soon!');">
+          <div class="form-group">
+            <label class="form-label">Email:</label>
+            <input type="email" class="form-input" placeholder="your.email@domain.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message:</label>
+            <textarea class="form-input" rows="5" placeholder="Let's build something awesome together!" required></textarea>
+          </div>
+          <button class="button" type="submit">Send Message</button>
+        </form>
+        <div style="margin-top:18px; text-align:center;">
+          <div style="font-size:var(--tiny-font); margin-bottom:8px;">Or reach me directly:</div>
+          <div style="font-size:var(--tiny-font); color:#3a8b6d;">your.email@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKBAR -->
+  <div class="taskbar">
+    <div class="start-button" onclick="showStartMenu()">Start</div>
+    <div style="flex:1"></div>
+    <div>Welcome to my portfolio! <span class="pixel-heart"></span></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
